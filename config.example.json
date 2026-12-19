@@ -1,0 +1,7 @@
+{
+  "services": [
+    { "name": "example-web", "type": "http", "url": "https://example.com", "timeoutMs": 5000 },
+    { "name": "example-tls", "type": "tls", "host": "example.com", "port": 443, "warnDays": 14 },
+    { "name": "example-dns", "type": "tcp", "host": "1.1.1.1", "port": 53 }
+  ]
+}

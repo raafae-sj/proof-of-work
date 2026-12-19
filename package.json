@@ -1,0 +1,15 @@
+{
+  "name": "proof-of-work",
+  "version": "1.0.0",
+  "description": "A zero-dependency Node.js service health checker (HTTP, TCP, TLS expiry), built from the monitoring needs of my own Proxmox homelab.",
+  "type": "module",
+  "bin": { "pow-check": "bin/cli.js" },
+  "scripts": {
+    "check": "node bin/cli.js --config config.example.json",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["monitoring", "homelab", "healthcheck", "nodejs"],
+  "author": "Raafae Saeed-Jaan",
+  "license": "MIT"
+}
