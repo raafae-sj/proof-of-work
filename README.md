@@ -42,7 +42,7 @@ The exit code is `0` when everything passes, `1` when any check fails, and `2` f
 - **No dependencies.** It uses only Node's built-in `http`, `https`, `net` and `tls` modules, so there is nothing to install or keep patched.
 - **Checks run concurrently, and one failure never stops the others.** Each check is wrapped so an unexpected error becomes a failed result.
 - **Every network call has a timeout.** A hanging server can't hang the whole run, and the tests cover this case.
-- **Config is validated up front.** All problems are reported together, not one at a time.
+- **Config is validated up front.** All problems are reported together, not one at a time, and a check missing its `url`, `host` or `port` is rejected before any network call — a missing host never falls back to localhost. Bad config exits with code 2.
 - **Tests use real local servers** instead of mocks, so they exercise the actual network code paths. They run on Node 18, 20 and 22 in GitHub Actions.
 
 ### Layout
@@ -66,6 +66,8 @@ Everything below is public on my GitHub (`raafae-sj`).
 | Automation and AI | [rfx-homelab](https://github.com/raafae-sj/rfx-homelab): a personal assistant built on n8n and Proxmox, using a read-only API token, controlled through Telegram |
 | Troubleshooting write-ups | [proxmox-web-interface-troubleshooting](https://github.com/raafae-sj/proxmox-web-interface-troubleshooting) and [How-to-Bypass-Windows-11-Check](https://github.com/raafae-sj/How-to-Bypass-Windows-11-Check) |
 | Web | [personal-website](https://github.com/raafae-sj/personal-website): the source for raafaeindustries.com |
+| Networking and exposure | [tailscale](https://github.com/raafae-sj/tailscale): Tailscale ACLs, exit node, Serve vs Funnel, CI policy checks |
+| PC building | [pc-flipping-guide](https://github.com/raafae-sj/pc-flipping-guide): a guide to buying, building, testing and selling PCs, with a no-dependency Node.js CLI (`flip`) |
 
 ## Contact
 
