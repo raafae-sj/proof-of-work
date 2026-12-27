@@ -13,7 +13,8 @@ export function daysUntil(validTo, now = Date.now()) {
 }
 
 /** HTTP(S) check: passes when the status matches `expectStatus` (default: any 2xx). */
-export function checkHttp({ url, timeoutMs = 5000, expectStatus }) {
+export function checkHttp({ url, timeoutMs = 5000, expectStatus } = {}) {
+  if (!url) throw new Error('http check requires "url"');
   return new Promise((resolve) => {
     const started = Date.now();
     const client = url.startsWith('https:') ? https : http;
@@ -34,7 +35,9 @@ export function checkHttp({ url, timeoutMs = 5000, expectStatus }) {
 }
 
 /** TCP check: passes when a connection can be opened. */
-export function checkTcp({ host, port, timeoutMs = 3000 }) {
+export function checkTcp({ host, port, timeoutMs = 3000 } = {}) {
+  if (!host) throw new Error('tcp check requires "host"');
+  if (port === undefined || port === null) throw new Error('tcp check requires "port"');
   return new Promise((resolve) => {
     const started = Date.now();
     const socket = net.connect({ host, port });
@@ -49,7 +52,8 @@ export function checkTcp({ host, port, timeoutMs = 3000 }) {
 }
 
 /** TLS check: validates the certificate chain and warns when expiry is near. */
-export function checkTls({ host, port = 443, warnDays = 14, timeoutMs = 5000 }) {
+export function checkTls({ host, port = 443, warnDays = 14, timeoutMs = 5000 } = {}) {
+  if (!host) throw new Error('tls check requires "host"');
   return new Promise((resolve) => {
     const started = Date.now();
     const socket = tls.connect({ host, port, servername: host, rejectUnauthorized: true });
